@@ -4,6 +4,8 @@ profile::base::common::manage_ssh: false
 
 accounts::shell: '/bin/bash'
 
+frrouting::frrouting::bgp_in_default_vrf: false
+
 network::default_interfaces_hash:
   DEVICE_METADATA:
     localhost:

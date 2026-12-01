@@ -18,6 +18,53 @@ network::interfaces_hash:
     "eth0":
       alias: "eth0"
       admin_status: "up"
-#  VXLAN_TUNNEL:
-#    vtep1:
-#      src_ip: "%{hiera('netcfg_lo_net_c2')}.1"
+  VXLAN_TUNNEL:
+    vtep1:
+      src_ip: "%{hiera('netcfg_trp_l3_c2')}.2"
+
+#frrouting::frrouting::vrf_params:
+#  'Vrf_main':
+#    - 'vni 103690'
+frrouting::frrouting::bgp_vrf_options:
+  'default':
+    'bgp_as': '4220000002'
+    'address_family4_unicast':
+      - "network %{hiera('netcfg_trp_l3_c2')}.2/32"
+      - 'neighbor evpn-peers soft-reconfiguration inbound'
+      - 'redistribute connected'
+    'address_family6_unicast':
+      - 'neighbor evpn-peers activate'
+      - "network %{hiera('netcfg_trp_l3_netpart6')}:2::2/128"
+      - 'neighbor evpn-peers soft-reconfiguration inbound'
+      - 'redistribute connected'
+    'address_family_l2vpn':
+      - 'neighbor evpn-peers activate'
+      - 'neighbor evpn-peers soft-reconfiguration inbound'
+      - 'advertise-all-vni'
+      - 'advertise ipv4 unicast'
+      - 'advertise ipv6 unicast'
+    'common_cfg':
+      - "bgp router-id %{hiera('netcfg_trp_l3_c2')}.2"
+      - 'bgp bestpath as-path multipath-relax'
+      - 'neighbor evpn-peers peer-group'
+      - 'neighbor evpn-peers remote-as external'
+      - 'neighbor evpn-peers bfd'
+      - 'neighbor Ethernet76 interface peer-group evpn-peers'
+#  'Vrf_main':
+#    'bgp_as': '4220000001'
+#    'common_cfg':
+#      - "bgp router-id %{hiera('netcfg_trp_l3_c2')}.2"
+#      - 'bgp bestpath as-path multipath-relax'
+#    'address_family4_unicast':
+#      - 'redistribute connected'
+#    'address_family6_unicast':
+#      - 'redistribute connected'
+#    'address_family_l2vpn':
+#      - 'advertise ipv4 unicast'
+#      - 'advertise ipv6 unicast'
+
+frrouting::frrouting::bgp_route_maps:
+  'fix_lo_source permit 10':
+    - "set src %{hiera('netcfg_trp_l3_c2')}.2/32"
+frrouting::frrouting::bgp_generic_options:
+    - 'ip protocol bgp route-map fix_lo_source'
