@@ -65,6 +65,6 @@ frrouting::frrouting::bgp_vrf_options:
 
 frrouting::frrouting::bgp_route_maps:
   'fix_lo_source permit 10':
-    - "set src %{hiera('netcfg_trp_l3_c2')}.2/32"
+    - "set src %{hiera('netcfg_trp_l3_c2')}.2"
 frrouting::frrouting::bgp_generic_options:
     - 'ip protocol bgp route-map fix_lo_source'
