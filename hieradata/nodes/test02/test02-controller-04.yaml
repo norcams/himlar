@@ -22,17 +22,17 @@ network::interfaces_hash:
     connection_type:  'bridge'
     bridge:
       stp:            'false'
-  eth0: # mgmt
+  em3: # mgmt
     controller:       'br0'
     ipv4: {}
     ipv6: {}
-  eth0.3378: # oob
+  em3.3378: # oob
     connection_type:  'vlan'
     controller:       'br2'
     ipv4: {}
     ipv6: {}
     vlan:
-      parent:         'eth0'
+      parent:         'em3'
       id:             3378
       flags:          1
   #bond0-eth2: # trp
