@@ -30,9 +30,9 @@ network::default_interfaces_hash:
     129.240.2.42: {}
   DNS_NAMESERVER:
     "%{hiera('netcfg_dns_mgmt_server1')}": {}
-#  INTERFACE:
-#    Ethernet0:
-#      ipv6_use_link_local_only: 'enable'
+  INTERFACE:
+    Ethernet76:
+      ipv6_use_link_local_only: 'enable'
 #    Ethernet4:
 #      ipv6_use_link_local_only: 'enable'
   FEATURE:
