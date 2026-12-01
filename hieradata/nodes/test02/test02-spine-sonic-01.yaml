@@ -2,11 +2,11 @@
 network::interfaces_hash:
   DEVICE_METADATA:
     localhost:
-      "mac": "8c:47:be:60:68:81"
-#  LOOPBACK_INTERFACE:
-#    "Loopback0": {}
-#    "Loopback0|%{hiera('netcfg_lo_net_c2')}.1/32": {}
-#    "Loopback0|%{hiera('netcfg_lo_netpart6')}:2::1/128": {}
+      "mac": "8c:47:be:60:68:82"
+  LOOPBACK_INTERFACE:
+    "Loopback0": {}
+    "Loopback0|%{hiera('netcfg_trp_l3_c2')}.1/32": {}
+    "Loopback0|%{hiera('netcfg_trp_l3_netpart6')}:2::1/128": {}
 #    "Loopback1":
 #      vrf_name: "Vrf_main"
 #    "Loopback1|%{hiera('netcfg_lo_main_net_c2')}.1/32": {}
