@@ -4,16 +4,17 @@
 # or create interface files from interfaces_hash by the network module
 #
 class profile::network::interface(
-  $manage_interface         = false,
-  $suppress_legacy_warning  = false, # el8 only
-  $create_custom_routes     = false,
-  $create_ip_rules          = false,
-  $rule_merge_strategy      = 'deep',
-  $manage_neutron_blackhole = false,
-  $nm_exclude_calico_ifs    = false,
-  $nm_disable_autoconfig    = true, # This refers to NetworkManager autoconfig, not himlar autoconfig
-  $manage_dummy             = false,
-  $no_of_dummies            = 1,
+  $suppress_legacy_warning    = false, # el8 only
+  $create_custom_routes       = false,
+  $create_ip_rules            = false,
+  $rule_merge_strategy        = 'deep',
+  $manage_neutron_blackhole   = false,
+  $nm_exclude_calico_ifs      = false,
+  $nm_disable_autoconfig      = true, # This refers to NetworkManager autoconfig, not himlar autoconfig
+  $nm_extraifs_merge_strategy = 'deep',
+  $nm_extraifs_create         = false, # Create extra interfaces from nm_extraifs hash
+  $manage_dummy               = false,
+  $no_of_dummies              = 1,
 ) {
 
   # Set up extra logical fact names for network facts
@@ -336,14 +337,25 @@ class profile::network::interface(
               create_resources ('network::nm::connection',$nm_interface_final)
 
             } else {
-              if $newipaddr6 {
+
+              if ($newipaddr6 and $ifgw6 == "") {
+                $nm_ipv6 =
+                  { 'method'   => 'manual',
+                    'address1' => "$newipaddr6/$ifmask6",
+                  }
+                } elsif $newipaddr6 {
                 $nm_ipv6 =
                   { 'method'   => 'manual',
                     'address1' => "$newipaddr6/$ifmask6",
                     'gateway'  => "$ifgw6",
                   }
-              } else {
+                } else {
                 $nm_ipv6 = {}
+              }
+
+              # Check for vrf interface
+              if downcase($ifname[0,3]) == 'vrf' {
+                $vrf = true
               }
 
               # NetworkManger will not accept an empty gateway statement
@@ -386,6 +398,8 @@ class profile::network::interface(
                 $conn_type = { $ifname => { connection_type => 'bond' }}
               } elsif $ifvlan {
                 $conn_type = { $ifname => { connection_type => 'vlan' }}
+              } elsif $vrf {
+                $conn_type = { $ifname => { connection_type => 'vrf' }}
               } else {
                 $conn_type = {}
               }
@@ -424,12 +438,20 @@ class profile::network::interface(
               } else {
                 $nm_interface_bond = {}
               }
+              if ($ifopts[$ifrole][vrf]) {
+                $nm_interface_vrf = { $ifname => { vrf => $ifopts[$ifrole][vrf] }}
+              } else {
+                $nm_interface_vrf = {}
+              }
 
-              $nm_interface_final = deep_merge($nm_interface, $nm_interface_ipv4, $nm_interface_ipv6, $nm_interfaces_routes, $nm_interface_ethernet, $nm_interface_bond, $nm_interface_vlan, $conn_type)
+              $nm_interface_final = deep_merge($nm_interface, $nm_interface_ipv4, $nm_interface_ipv6, $nm_interfaces_routes, $nm_interface_ethernet, $nm_interface_bond, $nm_interface_vrf, $nm_interface_vlan, $conn_type)
               create_resources ('network::nm::connection',$nm_interface_final)
             }
           }
         }
+      }
+      if $nm_extraifs_create {
+        create_resources ('network::nm::connection', lookup('profile::network::interface::nm_extraifs', Hash, $nm_extraifs_merge_strategy, {}))
       }
     }
   }
