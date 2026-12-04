@@ -7,4 +7,4 @@ github = 'https://github.com/'
 mod 'network',                  ref: 'master',      git: github + 'raykrist/puppet-network'
 
 # new libvirt module for el9
-mod 'libvirt',                  ref: 'v5.0.4',      git: github + 'cirrax/puppet-libvirt'
+mod 'libvirt',                  ref: 'v6.1.0',      git: github + 'cirrax/puppet-libvirt'
