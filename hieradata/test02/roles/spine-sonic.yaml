@@ -31,10 +31,42 @@ network::default_interfaces_hash:
   DNS_NAMESERVER:
     "%{hiera('netcfg_dns_mgmt_server1')}": {}
   INTERFACE:
+    Ethernet0:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet1:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet2:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet3:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet4:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet5:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet6:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet7:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet8:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet9:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet10:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet11:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet12:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet13:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet14:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet15:
+      ipv6_use_link_local_only: 'enable'
+    Ethernet16:
+      ipv6_use_link_local_only: 'enable'
     Ethernet76:
       ipv6_use_link_local_only: 'enable'
-#    Ethernet4:
-#      ipv6_use_link_local_only: 'enable'
   FEATURE:
     dhcp_relay:
       auto_restart: enabled
