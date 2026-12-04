@@ -48,6 +48,9 @@ profile::base::yumrepo::repo_hash:
   influxdb: # FIXME: we do not need to use the compat key for el9
     gpgkey:         "%{hiera('yum_base_mirror')}/%{hiera('repo_dist')}/influxdb/influxdata-archive.key"
 
+# The default FRR package in el9 is antique
+profile::network::frrouting::package_name: 'frr10'
+
 profile::base::common::packages:
   'bash-completion': {}
   'bash-completion-extras': { ensure: absent }     # FIXME clean up when el7 is gone

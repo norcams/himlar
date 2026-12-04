@@ -1,4 +1,144 @@
 ---
+include:
+  default:
+    - profile::network::frrouting
+
+# FIXME: move to common when all controllers are fixed
+profile::network::frrouting::enable:          true
+profile::network::frrouting::manage_package:  true
+profile::network::frrouting::manage_firewall: true
+
+frrouting::bgpd:  true
+frrouting::bfdd:  true
+frrouting::single_config_file:    true
+frrouting::manage_package: false
+frrouting::frrouting::bgp_in_default_vrf: false
+frrouting::frrouting::frr_defaults: 'datacenter'
+frrouting::frrouting::bgp_autoas: true
+
+named_interfaces::config:
+  mgmt:
+    - br0
+  trp:
+    - lo
+# end of controllers are fixed
+
+# Controller network settings pr location
+network::interfaces_hash:
+  br0: # mgmt
+    connection_type:     'bridge'
+    ipv4:
+      address1:          "%{hiera('netcfg_mgmt_netpart')}.114/%{hiera('netcfg_mgmt_cidr4')}"
+      dns:               "%{hiera('netcfg_dns_mgmt_server1')};%{hiera('netcfg_dns_mgmt_server2')};"
+      dns-search:        "%{hiera('netcfg_dns_search_nm')}"
+      gateway:           "%{hiera('netcfg_mgmt_gateway')}"
+      method:            'manual'
+  br1:
+    id: br1
+    connection_type:     'bridge'
+    bridge:
+      vlan-filtering:    'true'
+      stp:               'false'
+      ageing-time:       '600'
+      vlan-default-pvid: '0'
+    ethernet:
+      mtu:               '9000'
+  br2:
+    connection_type:     'bridge'
+  "%{hiera('mgmtif')}": # mgmt
+    controller:          'br0'
+    ipv4: {}
+    ipv6: {}
+  "%{hiera('mgmtif')}.%{hiera('oob_vlan')}": # oob
+    connection_type:     'vlan'
+    controller:          'br2'
+    ipv4: {}
+    ipv6: {}
+    vlan:
+      parent:            'p1p1'
+      id:                "%{hiera('oob_vlan')}"
+      flags:             '1'
+  vlan100:
+    id:                  'vlan100'
+    connection_type:     'vlan'
+    controller:          'Vrf_legacy'
+    ipv4:
+      method:            'manual'
+      address:           "%{hiera('netcfg_trp_netpart')}.0/%{hiera('netcfg_trp_cidr4')}"
+    port_type:           'vrf'
+    ethernet:
+      mtu:               '9000'
+    vlan:
+      id:                '100'
+      parent:            'br1'
+  vni100:
+    id:                  'vni100'
+    connection_type:     'vxlan'
+    controller:          'br1'
+    port_type:           'bridge'
+    ethernet:
+      mtu:               '9000'
+    vxlan:
+      id:                '100100'
+      local:             "%{hiera('netcfg_trp_l3_netpart')}.%{hiera('lastipbyte')}"
+      learning:          'false'
+      destination-port:  '4789'
+    bridge_port:
+      vlans:             '100 pvid untagged'
+  vlan3580:
+    id:                  'vlan3580'
+    connection_type:     'vlan'
+    controller:          'Vrf_legacy'
+    port_type:           'vrf'
+    ethernet:
+      mtu:               '9000'
+    vlan:
+      id:                '3580'
+      parent:            'br1'
+  vni3580:
+    id:                  'vni3580'
+    connection_type:     'vxlan'
+    controller:          'br1'
+    port_type:           'bridge'
+    ethernet:
+      mtu:               '9000'
+    vxlan:
+      id:                '103580'
+      local:             "%{hiera('netcfg_trp_l3_netpart')}.%{hiera('lastipbyte')}"
+      learning:          'false'   # bridge-learning off + bridge-disable-mac-learning 1
+      destination-port:  '4789'
+    bridge_port:
+      vlans:             '3580 pvid untagged'
+  "%{hiera('uplinkif1')}":
+    connection_type:     'ethernet'
+    ethernet:
+      mtu:               '9216'
+    ipv6:
+      method:            'link-local'
+      addr-gen-mode:     'eui64'
+  "%{hiera('uplinkif2')}":
+    connection_type:     'ethernet'
+    ethernet:
+      mtu:               '9216'
+    ipv6:
+      method:            'link-local'
+      addr-gen-mode:     'eui64'
+  virt-lo:
+    connection_type:     'loopback'
+    interface_name:      'lo'
+    name:                'virt-lo'
+    ipv4:
+      method:            'manual'
+      address:           "%{hiera('netcfg_trp_l3_netpart')}.%{hiera('lastipbyte')}/32"
+      never-default:     'true'
+    ipv6:
+      method:            'manual'
+      address:           "%{hiera('netcfg_trp_l3_netpart6')}::%{hiera('lastipbyte')}/128"
+  Vrf_legacy:
+    connection_type:     'vrf'
+    vrf:
+      table:             '1000'
+
 profile::bootstrap::himlar::libvirt:
   '%{::location}-admin-01':
     libvirt_pool:     'dirpool'
@@ -70,3 +210,52 @@ profile::base::lvm::logical_volume:
     volume_group: 'vg_ext'
     fs_type:      "xfs"
     mountpath: "/var/lib/libvirt/images"
+
+frrouting::frrouting::autoas_prefix: '4220010'
+frrouting::frrouting::bgp_vrf_options:
+  'default':
+    'common_cfg':
+      - "bgp router-id %{::ipaddress_trp1}"
+      - 'bgp bestpath as-path multipath-relax'
+    'address_family4_unicast':
+      - "network %{::ipaddress_trp1}/32"
+    'address_family6_unicast':
+      - "network %{::network6_trp1}/128"
+    'address_family_l2vpn':
+      - 'neighbor uplink-switch activate'
+      - 'advertise-all-vni'
+      - 'advertise-svi-ip'
+      - 'advertise ipv4 unicast'
+      - 'advertise ipv6 unicast'
+frrouting::frrouting::bgp_neighbor_groups:
+  'uplink-switch':
+    'vrf': 'default'
+    'options':
+      - 'peer-group'
+      - 'remote-as external'
+      - 'bfd'
+      - 'bfd profile uplink'
+      - 'local-role rs-client'
+    'auto_ll_members': "%{alias('profile::base::network::nm_unnumbered_ifs.trp')}"
+    'options4':
+      - 'neighbor uplink-switch addpath-tx-all-paths'
+      - 'neighbor uplink-switch soft-reconfiguration inbound'
+      - 'neighbor uplink-switch prefix-list export-uplink out'
+    'options6':
+      - 'neighbor uplink-switch activate'
+      - 'neighbor uplink-switch soft-reconfiguration inbound'
+      - 'neighbor uplink-switch prefix-list export-uplink6 out'
+
+frrouting::frrouting::vrf_params:
+  'Vrf_legacy':
+    - 'vni 103580'
+frrouting::frrouting::bgp_ip_prefix_list:
+  - "export-uplink seq 10 permit %{::ipaddress_trp1}/32"
+  - 'export-uplink seq 250 deny any'
+frrouting::frrouting::bgp_ipv6_prefix_list:
+  - "export-uplink6 seq 10 permit %{::network6_trp1}/128"
+  - 'export-uplink6 seq 250 deny any'
+frrouting::frrouting::bfd_profiles:
+  'uplink':
+    - 'transmit-interval 100'
+    - 'receive-interval 100'
