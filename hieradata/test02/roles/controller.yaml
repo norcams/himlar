@@ -28,11 +28,13 @@ network::interfaces_hash:
   br0: # mgmt
     connection_type:     'bridge'
     ipv4:
-      address1:          "%{hiera('netcfg_mgmt_netpart')}.114/%{hiera('netcfg_mgmt_cidr4')}"
+      address1:          "%{hiera('netcfg_mgmt_netpart')}.%{hiera('lastipbyte')}/%{hiera('netcfg_mgmt_cidr4')}"
       dns:               "%{hiera('netcfg_dns_mgmt_server1')};%{hiera('netcfg_dns_mgmt_server2')};"
       dns-search:        "%{hiera('netcfg_dns_search_nm')}"
       gateway:           "%{hiera('netcfg_mgmt_gateway')}"
       method:            'manual'
+    bridge:
+      stp:               'false'
   br1:
     id: br1
     connection_type:     'bridge'
@@ -45,18 +47,20 @@ network::interfaces_hash:
       mtu:               '9000'
   br2:
     connection_type:     'bridge'
+    bridge:
+      stp:               'false'
   "%{hiera('mgmtif')}": # mgmt
     controller:          'br0'
     ipv4: {}
     ipv6: {}
-  "%{hiera('mgmtif')}.%{hiera('oob_vlan')}": # oob
+  "%{hiera('mgmtif')}.%{hiera('netcfg_oob_vlan')}": # oob
     connection_type:     'vlan'
     controller:          'br2'
     ipv4: {}
     ipv6: {}
     vlan:
       parent:            'p1p1'
-      id:                "%{hiera('oob_vlan')}"
+      id:                "%{hiera('netcfg_oob_vlan')}"
       flags:             '1'
   vlan100:
     id:                  'vlan100'
