@@ -59,7 +59,7 @@ network::interfaces_hash:
     ipv4: {}
     ipv6: {}
     vlan:
-      parent:            'p1p1'
+      parent:            "%{hiera('mgmtif')}"
       id:                "%{hiera('netcfg_oob_vlan')}"
       flags:             '1'
   vlan100:
