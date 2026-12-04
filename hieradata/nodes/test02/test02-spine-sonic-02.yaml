@@ -31,15 +31,21 @@ frrouting::frrouting::bgp_vrf_options:
     'address_family4_unicast':
       - "network %{hiera('netcfg_trp_l3_c2')}.2/32"
       - 'neighbor evpn-peers soft-reconfiguration inbound'
+      - 'neighbor controllers soft-reconfiguration inbound'
+      - 'neighbor controllers route-map controllers-evpn-export out'
       - 'redistribute connected'
     'address_family6_unicast':
       - 'neighbor evpn-peers activate'
       - "network %{hiera('netcfg_trp_l3_netpart6')}:2::2/128"
       - 'neighbor evpn-peers soft-reconfiguration inbound'
+      - 'neighbor controllers activate'
+      - 'neighbor controllers soft-reconfiguration inbound'
+      - 'neighbor controllers route-map controllers-evpn-export6 out'
       - 'redistribute connected'
     'address_family_l2vpn':
       - 'neighbor evpn-peers activate'
       - 'neighbor evpn-peers soft-reconfiguration inbound'
+      - 'neighbor controllers activate'
       - 'advertise-all-vni'
       - 'advertise ipv4 unicast'
       - 'advertise ipv6 unicast'
@@ -50,6 +56,11 @@ frrouting::frrouting::bgp_vrf_options:
       - 'neighbor evpn-peers remote-as external'
       - 'neighbor evpn-peers bfd'
       - 'neighbor Ethernet76 interface peer-group evpn-peers'
+      - 'neighbor controllers peer-group'
+      - 'neighbor controllers remote-as external'
+      - 'neighbor controllers bfd 3 100 100'
+      - 'neighbor Ethernet4 interface peer-group controllers'
+
 #  'Vrf_main':
 #    'bgp_as': '4220000001'
 #    'common_cfg':
