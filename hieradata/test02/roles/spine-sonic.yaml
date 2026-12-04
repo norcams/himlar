@@ -485,13 +485,11 @@ network::default_interfaces_hash:
 
 frrouting::frrouting::bgp_accesslist:
   'controllers-evpn-export':
-#    - "seq 10 permit %{hiera('netcfg_trp_l3_netpart')}.0/%{hiera('netcfg_trp_l3_cidr4')}"
-    - "seq 30 permit %{hiera('bgp_loopback_addr')}/32"
+    - "seq 10 permit %{hiera('netcfg_trp_l3_netpart')}.0/%{hiera('netcfg_trp_l3_cidr4')}"
     - "seq 250 deny any"
 frrouting::frrouting::bgp_accesslist6:
   'controllers-evpn-export6':
-#    - "seq 10 permit %{hiera('netcfg_trp_l3_netpart6')}::0/64"
-    - "%{hiera('netcfg_trp_l3_netpart6')}::%{hiera('lastipbyte')}/128"
+    - "seq 10 permit %{hiera('netcfg_trp_l3_netpart6')}::0/64"
     - "seq 250 deny any"
 frrouting::frrouting::bgp_route_maps:
   'controllers-evpn-export permit 10':
