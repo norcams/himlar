@@ -68,7 +68,7 @@ network::interfaces_hash:
     controller:          'Vrf_legacy'
     ipv4:
       method:            'manual'
-      address:           "%{hiera('netcfg_trp_netpart')}.0/%{hiera('netcfg_trp_cidr4')}"
+      address:           "%{hiera('netcfg_trp_netpart')}.%{hiera('lastipbyte')}/%{hiera('netcfg_trp_cidr4')}"
     port_type:           'vrf'
     ethernet:
       mtu:               '9000'
