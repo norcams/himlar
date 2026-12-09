@@ -123,6 +123,12 @@ profile::dns::ns::ptr_zones:
     cidr: "2001:948:62:4::/64"
     origin: "4.0.0.0.2.6.0.0.8.4.9.0.1.0.0.2.ip6.arpa"
     filename: "pz/4.0.0.0.2.6.0.0.8.4.9.0.1.0.0.2.ip6.arpa"
+  ipv6_lhc2:
+    cidr: "2001:948:62:3::/64"
+    origin: "3.0.0.0.2.6.0.0.8.4.9.0.1.0.0.2.ip6.arpa"
+    filename: "pz/3.0.0.0.2.6.0.0.8.4.9.0.1.0.0.2.ip6.arpa"
+    ns_allow_transfer_addresses: [ "158.38.3.140", "2001:700:1:12::3:140", "128.39.2.22", "2001:700:0:102::aa53", "158.38.0.181", "2001:700:0:503::aa:5302", ]
+    ns_slaves_extra: ["nn.uninett.no", "nac.no", ]
 
 # Secondary forward zones, for which this ns is slave
 profile::dns::ns::fw_slave_zones:
