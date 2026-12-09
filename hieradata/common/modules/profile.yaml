@@ -107,6 +107,11 @@ profile::application::himlarcli::sensugo_url:            "https://%{::location}-
 profile::application::himlarcli::sensugo_username:       'admin'
 profile::application::himlarcli::sensugo_password:       "%{hiera('sensu_api_password')}"
 profile::application::himlarcli::sensugo_ca_path:        '/etc/puppetlabs/puppet/ssl/certs/ca.pem'
+profile::application::himlarcli::uio_s3_images_username:              "%{hiera('uio_s3_images_username')}"
+profile::application::himlarcli::uio_s3_images_endpoint_url:          "%{hiera('uio_s3_images_endpoint_url')}"
+profile::application::himlarcli::uio_s3_images_region:                "%{hiera('uio_s3_images_region')}"
+profile::application::himlarcli::uio_s3_images_aws_access_key_id:     "%{hiera('uio_s3_images_aws_access_key_id')}"
+profile::application::himlarcli::uio_s3_images_aws_secret_access_key: "%{hiera('uio_s3_images_aws_secret_access_key')}"
 
 profile::monitoring::telegraf::http_proxy:               "%{hiera('mgmt__address__proxy')}"
 
