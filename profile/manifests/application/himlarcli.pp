@@ -46,6 +46,11 @@ class profile::application::himlarcli(
   $volume_api_version,
   $ldap_server = undef,
   $ldap_base_dn = undef,
+  $uio_s3_images_username = undef,
+  $uio_s3_images_endpoint_url = undef,
+  $uio_s3_images_region = undef,
+  $uio_s3_images_aws_access_key_id = undef,
+  $uio_s3_images_aws_secret_access_key = undef,
   $cacert = undef
 ) {
 
