@@ -133,8 +133,8 @@ class profile::dns::ns (
 
   # Create the zones (on authoritative host)
   if $authoritative {
-    create_resources('profile::dns::forward_zone', $forward_zones)
-    create_resources('profile::dns::reverse_zone', $reverse_zones)
+    create_resources('profile::dns::forward_zone', $forward_zones, { 'ns_slaves_extra' => [], 'ns_allow_transfer_addresses' => [], } )
+    create_resources('profile::dns::reverse_zone', $reverse_zones, { 'ns_slaves_extra' => [], 'ns_allow_transfer_addresses' => [], } )
   }
 
   # Open nameserver ports in the firewall

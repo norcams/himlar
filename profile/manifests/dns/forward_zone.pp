@@ -5,6 +5,8 @@ define profile::dns::forward_zone (
   $ns_aaaa_records = {},
   $ns_master_ip_addresses = {},
   $ns_slave_ip_addresses = {},
+  $ns_slaves_extra = {},
+  $ns_allow_transfer_addresses = {},
   $delegations = {} )
 {
   # Hostmaster email address

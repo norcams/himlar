@@ -1,4 +1,4 @@
-define profile::dns::reverse_zone($cidr, $origin, $filename) {
+define profile::dns::reverse_zone($cidr, $origin, $filename, $ns_slaves_extra, $ns_allow_transfer_addresses ) {
 
   # Hostmaster email address
   $hostmaster = $::profile::dns::ns::hostmaster

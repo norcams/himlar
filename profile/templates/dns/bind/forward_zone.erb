@@ -12,6 +12,11 @@ $TTL    3600
 <% @ns_slaves.each do |slave| -%>
         IN      NS      <%= slave %>.
 <% end -%>
+<% unless @ns_slaves_extra.empty? -%>
+<% @ns_slaves_extra.each do |ns| -%>
+        IN      NS      <%= ns %>.
+<% end -%>
+<% end -%>
 
 <% unless @ns_a_records.empty? -%>
 <% @ns_a_records.each do |nsname,ip| -%>

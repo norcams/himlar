@@ -102,6 +102,9 @@ zone "<%= values["zone"] %>" IN {
     also-notify { <% @ns_slave_ip_addresses.each do |slave| -%><%= slave %>; <% end -%>};
 <% end -%>
 <% end -%>
+<% if values["ns_allow_transfer_addresses"] -%>
+    allow-transfer { <% values["ns_allow_transfer_addresses"].each do |slave| -%><%= slave %>; <% end -%>127.0.0.1; ::1; allowed_transfer_nets; };
+<% end -%>
 };
 <% end -%>
 <% @reverse_zones.each do |network, values| -%>
@@ -112,6 +115,9 @@ zone "<%= values["origin"] %>" IN {
     allow-update { <%= @admin_mgmt_addr %>; <%= @login_mgmt_addr %>; };
 <% unless @ns_slave_ip_addresses.empty? -%>
     also-notify { <% @ns_slave_ip_addresses.each do |slave| -%><%= slave %>; <% end -%>};
+<% end -%>
+<% if values["ns_allow_transfer_addresses"] -%>
+    allow-transfer { <% values["ns_allow_transfer_addresses"].each do |slave| -%><%= slave %>; <% end -%>127.0.0.1; ::1; allowed_transfer_nets; };
 <% end -%>
 };
 <% end -%>

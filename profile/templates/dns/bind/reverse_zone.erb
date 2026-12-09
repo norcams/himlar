@@ -11,5 +11,10 @@ $TTL    3600
 ; Name servers:
       NS      <%= @ns_master %>.
 <% @ns_slaves.each do |ns| -%>
-      NS      <%= ns %>.
+      NS      <%= ns -%>.
+<% end -%>
+<% unless @ns_slaves_extra.empty? -%>
+<% @ns_slaves_extra.each do |ns| -%>
+      NS      <%= ns -%>.
+<% end -%>
 <% end -%>
