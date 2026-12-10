@@ -2,7 +2,7 @@
 uplinkif1:  'p2p1'
 uplinkif2:  'p2p2'
 mgmtif:     'em1'
-lastipbyte: '110'
+lastipbyte: '100'
 
 profile::base::network::nm_unnumbered_ifs:
   trp:
@@ -17,4 +17,4 @@ profile::base::lvm::volume_group:
   'vg_ext':
     followsymlinks: true
     physical_volumes:
-      - /dev/disk/by-id/wwn-0x61866da08064a4003260e96019d126c7
+      - /dev/sda
