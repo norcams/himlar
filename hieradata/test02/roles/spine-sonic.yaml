@@ -574,9 +574,10 @@ frrouting::frrouting::bgp_accesslist6:
 frrouting::frrouting::bgp_route_maps:
   'fix_lo_source permit 10':
     - "set src %{hiera('netcfg_trp_l3_c2')}.%{hiera('lastipbyte')}"
-frrouting::frrouting::bgp_generic_options:
-    - 'ip protocol bgp route-map fix_lo_source'
   'controllers-evpn-export permit 10':
     - 'match ip address controllers-evpn-export'
   'controllers-evpn-export6 permit 10':
     - 'match ipv6 address controllers-evpn-export6'
+
+frrouting::frrouting::bgp_generic_options:
+    - 'ip protocol bgp route-map fix_lo_source'
