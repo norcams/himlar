@@ -1,4 +1,6 @@
 ---
+lastipbyte: '1'
+
 network::interfaces_hash:
   DEVICE_METADATA:
     localhost:
@@ -76,9 +78,3 @@ frrouting::frrouting::bgp_vrf_options:
 #    'address_family_l2vpn':
 #      - 'advertise ipv4 unicast'
 #      - 'advertise ipv6 unicast'
-
-frrouting::frrouting::bgp_route_maps:
-  'fix_lo_source permit 10':
-    - "set src %{hiera('netcfg_trp_l3_c2')}.1"
-frrouting::frrouting::bgp_generic_options:
-    - 'ip protocol bgp route-map fix_lo_source'

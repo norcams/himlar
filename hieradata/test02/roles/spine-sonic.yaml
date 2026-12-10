@@ -25,6 +25,12 @@ network::default_interfaces_hash:
   VRF:
     default:
       enabled: 'true'
+    Vrf_main:
+      fallback: 'false'
+      vni: "103579"
+    Vrf_legacy:
+      fallback: 'false'
+      vni: "103580"
   NTP_SERVER:
     129.240.2.6: {}
     129.240.2.42: {}
@@ -514,6 +520,47 @@ network::default_interfaces_hash:
   SWITCH_RESOURCE_TABLE:
     ROUTE_SCALE:
       routes: MAX
+  SUPPRESS_VLAN_NEIGH:
+    Vlan100:
+      suppress: 'on'
+  VLAN:
+    Vlan100:
+      admin_status: up
+      autostate: disable
+      vlanid: '100'
+    Vlan3579:
+      admin_status: up
+      autostate: disable
+      vlanid: '3579'
+    Vlan3580:
+      admin_status: up
+      autostate: disable
+      vlanid: '3580'
+  VLAN_INTERFACE:
+    Vlan100:
+      vrf_name: "Vrf_legacy"
+    Vlan3579:
+      ipv6_use_link_local_only: "enable"
+      vrf_name: "Vrf_main"
+    Vlan3580:
+      ipv6_use_link_local_only: "enable"
+      vrf_name: "Vrf_legacy"
+  VXLAN_TUNNEL:
+    vtep1:
+      src_intf: Loopback0
+  VXLAN_EVPN_NVO:
+    nvo:
+      source_vtep: vtep1
+  VXLAN_TUNNEL_MAP:
+    "vtep1|map_100100_Vlan100":
+      vlan: Vlan100
+      vni: "100100"
+    "vtep1|map103579_Vlan3579":
+      vlan: Vlan3579
+      vni: "103579"
+    "vtep1|map103580_Vlan3580":
+      vlan: Vlan3580
+      vni: "103580"
 
 frrouting::frrouting::bgp_accesslist:
   'controllers-evpn-export':
@@ -523,7 +570,12 @@ frrouting::frrouting::bgp_accesslist6:
   'controllers-evpn-export6':
     - "seq 10 permit %{hiera('netcfg_trp_l3_netpart6')}::0/64"
     - "seq 250 deny any"
+
 frrouting::frrouting::bgp_route_maps:
+  'fix_lo_source permit 10':
+    - "set src %{hiera('netcfg_trp_l3_c2')}.%{hiera('lastipbyte')}"
+frrouting::frrouting::bgp_generic_options:
+    - 'ip protocol bgp route-map fix_lo_source'
   'controllers-evpn-export permit 10':
     - 'match ip address controllers-evpn-export'
   'controllers-evpn-export6 permit 10':
