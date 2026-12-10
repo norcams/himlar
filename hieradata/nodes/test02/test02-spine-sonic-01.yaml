@@ -60,6 +60,9 @@ frrouting::frrouting::bgp_vrf_options:
       - 'neighbor controllers remote-as external'
       - 'neighbor controllers bfd 3 100 100'
       - 'neighbor Ethernet4 interface peer-group controllers'
+      - 'neighbor Ethernet5 interface peer-group controllers'
+      - 'neighbor Ethernet6 interface peer-group controllers'
+      - 'neighbor Ethernet7 interface peer-group controllers'
 
 #  'Vrf_main':
 #    'bgp_as': '4220000001'
