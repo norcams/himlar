@@ -1,29 +1,20 @@
 ---
-network::interfaces_hash:
-  'em1':
-    onboot:       'yes'
-    bridge:       'br1'
-  'em2':
-    onboot:       'no'
-  'em3':
-    onboot:       'yes'
-    bridge:       'br0'
-  'br0':
-    ipaddress:    "%{hiera('netcfg_mgmt_netpart')}.100"
-    gateway:      "%{hiera('netcfg_mgmt_gateway')}"
-    netmask:      "%{hiera('netcfg_mgmt_netmask')}"
-    defroute:     'yes'
-    onboot:       'yes'
-    type:         'Bridge'
-#    peerdns:      'yes'
-    peerdns:      'no'
-    dns1:         "%{hiera('netcfg_dns_mgmt_server1')}"
-    dns2:         "%{hiera('netcfg_dns_mgmt_server2')}"
-    domain:       "%{hiera('domain_mgmt')}"
-  'br1':
-    onboot:       'yes'
-    type:         'Bridge'
-    ipaddress:    "%{hiera('netcfg_trp_netpart')}.100"
-    netmask:      "%{hiera('netcfg_trp_netmask')}"
-    defroute:     'no'
-    bridge_stp:   'off'
+uplinkif1:  'p2p1'
+uplinkif2:  'p2p2'
+mgmtif:     'em1'
+lastipbyte: '110'
+
+profile::base::network::nm_unnumbered_ifs:
+  trp:
+    em1: {}
+    em2: {}
+
+profile::base::lvm::physical_volume:
+  '/dev/disk/by-id/wwn-0x61866da0b060fc00328f25b013a2dbcf':
+    ensure: present
+    force:  true
+profile::base::lvm::volume_group:
+  'vg_ext':
+    followsymlinks: true
+    physical_volumes:
+      - /dev/disk/by-id/wwn-0x61866da08064a4003260e96019d126c7
