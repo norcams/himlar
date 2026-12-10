@@ -10,11 +10,11 @@ profile::base::network::nm_unnumbered_ifs:
     "%{hiera('uplinkif2')}": {}
 
 profile::base::lvm::physical_volume:
-  '/dev/sda':
+  '/dev/disk/by-id/wwn-0x61866da08064a4003260e96019d126c7':
     ensure: present
     force:  true
 profile::base::lvm::volume_group:
   'vg_ext':
     followsymlinks: true
     physical_volumes:
-      - /dev/sda
+      - /dev/disk/by-id/wwn-0x61866da08064a4003260e96019d126c7
