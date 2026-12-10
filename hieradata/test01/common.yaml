@@ -159,9 +159,9 @@ profile::network::services::dns_records:
     "identity.%{hiera('domain_trp')}":                      "%{hiera('internal__ip__api')}"
     "object.%{hiera('domain_trp')}":                        "%{hiera('internal__ip__api')}"
     "metric.%{hiera('domain_trp')}":                        "%{hiera('internal__ip__api')}"
-    "%{::location}-compute-06.%{hiera('domain_mgmt')}":     "%{hiera('netcfg_mgmt_net_c0')}.117"
-    "%{::location}-compute-07.%{hiera('domain_mgmt')}":     "%{hiera('netcfg_mgmt_net_c0')}.118"
-    "%{::location}-compute-08.%{hiera('domain_mgmt')}":     "%{hiera('netcfg_mgmt_net_c0')}.119"
+   # "%{::location}-compute-06.%{hiera('domain_mgmt')}":     "%{hiera('netcfg_mgmt_net_c0')}.117"
+   # "%{::location}-compute-07.%{hiera('domain_mgmt')}":     "%{hiera('netcfg_mgmt_net_c0')}.118"
+   # "%{::location}-compute-08.%{hiera('domain_mgmt')}":     "%{hiera('netcfg_mgmt_net_c0')}.119"
   AAAA:
     "api.%{hiera('domain_public')}":                        "%{hiera('public__ipv6__api')}"
     "dashboard.%{hiera('domain_frontend')}":                "%{hiera('public__ipv6__dashboard')}"
@@ -177,9 +177,9 @@ profile::network::services::dns_records:
     "7.1.f.3.0.0.0.0.0.0.0.0.0.0.0.0.%{hiera('reverse_public6')}":  "ns.%{hiera('domain_frontend')}"
     "8.1.f.3.0.0.0.0.0.0.0.0.0.0.0.0.%{hiera('reverse_public6')}":  "resolver.%{hiera('domain_public')}"
     # Compute that differs from common/common.yaml
-    "117.%{hiera('reverse_mgmt_c0')}":    "%{::location}-compute-06.%{hiera('domain_mgmt')}"
-    "118.%{hiera('reverse_mgmt_c0')}":    "%{::location}-compute-06.%{hiera('domain_mgmt')}"
-    "119.%{hiera('reverse_mgmt_c0')}":    "%{::location}-compute-06.%{hiera('domain_mgmt')}"
+   # "117.%{hiera('reverse_mgmt_c0')}":    "%{::location}-compute-06.%{hiera('domain_mgmt')}"
+   # "118.%{hiera('reverse_mgmt_c0')}":    "%{::location}-compute-07.%{hiera('domain_mgmt')}"
+   # "119.%{hiera('reverse_mgmt_c0')}":    "%{::location}-compute-08.%{hiera('domain_mgmt')}"
   CNAME:
     "%{::location}-leaf-placeholder-01.%{hiera('domain_mgmt')}":    "%{::location}-leaf-01.%{hiera('domain_mgmt')}"
     "identity.api.%{hiera('domain_public')}":                       "api.%{hiera('domain_public')}"
