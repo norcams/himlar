@@ -178,7 +178,7 @@ profile::virtualization::libvirt::networks:
     bridge:              br1
     vlan:
       tag:
-  - id: 100
+        - id: 100
           nativeMode:    untagged
   oobnet:
     ensure:              present
