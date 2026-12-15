@@ -25,7 +25,7 @@ profile::monitoring::influxdb::buckets:
   "sensu":  # sensu status 360d retention
     retention_rules: [{"type":"expire", "everySeconds": 31104000, "shardGroupDurationSeconds": 604800}]
   "collectd": # collectd metric 60d retention
-    retention_rules: [{"type":"expire", "everySeconds": 31104000, "shardGroupDurationSeconds": 604800}]
+    retention_rules: [{"type":"expire", "everySeconds": 5184000, "shardGroupDurationSeconds": 604800}]
   "storage": # ceph storage 60d retention
     retention_rules: [{"type":"expire", "everySeconds": 5184000, "shardGroupDurationSeconds": 604800}]
   "object":  # ceph object 60d retention
