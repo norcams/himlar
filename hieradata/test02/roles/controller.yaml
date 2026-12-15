@@ -170,10 +170,16 @@ profile::virtualization::libvirt::networks:
     forward_mode:        bridge
     bridge:              br0
   trpnet:
+    template:            generic
     ensure:              present
     autostart:           true
-    forward_mode:        bridge
+    forward:
+      mode:              bridge
     bridge:              br1
+    vlan:
+      tag:
+  - id: 100
+          nativeMode:    untagged
   oobnet:
     ensure:              present
     autostart:           true
