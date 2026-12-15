@@ -54,6 +54,9 @@ accounts::ssh_keys:
   'kristiang':
     type:    'ed25519'
     public:  'AAAAC3NzaC1lZDI1NTE5AAAAIPycLZevlsTwvii7R5BU79kCk+FSdb2/OVZKkGFIspfX'
+  'aghanem':
+    type:    'ed25519'
+    public:  'AAAAC3NzaC1lZDI1NTE5AAAAIHPXR3oL0AUoN+ByTRZgZOUZfp5GpuEzK70PC6XIX/ZF'
   'norcams':
     type:    'ed25519'
     public:  'AAAAC3NzaC1lZDI1NTE5AAAAIMW4BIpDkX/Ju8Gypn3GDHcTYk3JeIgHHS/5yldEVz8e'
@@ -97,6 +100,9 @@ accounts::users:
     groups: [ 'users', 'wheel', 'norcams' ]
   'kristiang':
     comment: 'kristiang@rail'
+    groups: [ 'users', 'wheel', 'norcams' ]
+  'aghanem':
+    comment: 'aghanem@sigma2'
     groups: [ 'users', 'wheel', 'norcams' ]
   'norcams':
     comment: 'Generic system user'
