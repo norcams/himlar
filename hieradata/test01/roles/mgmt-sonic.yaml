@@ -851,13 +851,13 @@ network::default_interfaces_hash:
       tagging_mode: untagged
     "Vlan%{hiera('netcfg_oob_vlan')}|Ethernet43":
       tagging_mode: untagged
-    # trunk
+    # trunk (both vlan tagged)
     "Vlan%{hiera('netcfg_ib_vlan')}|Ethernet44":
-      tagging_mode: untagged
+      tagging_mode: tagged
     "Vlan%{hiera('netcfg_oob_vlan')}|Ethernet44":
       tagging_mode: tagged
     "Vlan%{hiera('netcfg_ib_vlan')}|Ethernet45":
-      tagging_mode: untagged
+      tagging_mode: tagged
     "Vlan%{hiera('netcfg_oob_vlan')}|Ethernet45":
       tagging_mode: tagged
     "Vlan%{hiera('netcfg_ib_vlan')}|Ethernet46":
