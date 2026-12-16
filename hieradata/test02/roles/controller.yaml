@@ -62,19 +62,6 @@ network::interfaces_hash:
       parent:            "%{hiera('mgmtif')}"
       id:                "%{hiera('netcfg_oob_vlan')}"
       flags:             '1'
-  vlan100:
-    id:                  'vlan100'
-    connection_type:     'vlan'
-    controller:          'Vrf_legacy'
-    ipv4:
-      method:            'manual'
-      address:           "%{hiera('netcfg_trp_netpart')}.%{hiera('lastipbyte')}/%{hiera('netcfg_trp_cidr4')}"
-    port_type:           'vrf'
-    ethernet:
-      mtu:               '9000'
-    vlan:
-      id:                '100'
-      parent:            'br1'
   vni100:
     id:                  'vni100'
     connection_type:     'vxlan'
