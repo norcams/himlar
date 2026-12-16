@@ -1,60 +1,20 @@
 ---
-network::interfaces_hash:
-  'em1':
-    onboot:       'yes'
-    bridge:       'br1'
-  'em2':
-    onboot:       'no'
-  'em3':
-    onboot:       'yes'
-    bridge:       'br0'
-  'br0':
-    ipaddress:    "%{hiera('netcfg_mgmt_netpart')}.102"
-    gateway:      "%{hiera('netcfg_mgmt_gateway')}"
-    netmask:      "%{hiera('netcfg_mgmt_netmask')}"
-    defroute:     'yes'
-    onboot:       'yes'
-    type:         'Bridge'
-#    peerdns:      'yes'
-    peerdns:      'no'
-    dns1:         "%{hiera('netcfg_dns_mgmt_server1')}"
-    dns2:         "%{hiera('netcfg_dns_mgmt_server2')}"
-    domain:       "%{hiera('domain_mgmt')}"
-  'br1':
-    onboot:       'yes'
-    type:         'Bridge'
-    ipaddress:    "%{hiera('netcfg_trp_netpart')}.102"
-    netmask:      "%{hiera('netcfg_trp_netmask')}"
-    defroute:     'no'
-    bridge_stp:   'off'
+uplinkif1:  'em1'
+uplinkif2:  'em2'
+mgmtif:     'em3'
+lastipbyte: '102'
 
-# Use controller-01 for himlar bootstrap
-profile::bootstrap::himlar::manage_bootstrap_scripts: true
+profile::base::network::nm_unnumbered_ifs:
+  trp:
+    "%{hiera('uplinkif1')}": {}
+    "%{hiera('uplinkif2')}": {}
 
-profile::virtualization::libvirt::pools:
-  dirpool:
-    ensure:              present
-    autostart:           true
-    type:                dir
-    target:              /var/lib/libvirt/images
-  masstorage:
-    ensure:              present
-    autostart:           true
-    type:                dir
-    target:              /var/lib/libvirt/masstorage
-
-lvm::volume_groups:
-  vg_ext:
+profile::base::lvm::physical_volume:
+  '/dev/disk/by-id/wwn-0x64cd98f0bd9dba0032622b280be101eb':
+    ensure: present
+    force:  true
+profile::base::lvm::volume_group:
+  'vg_ext':
+    followsymlinks: true
     physical_volumes:
-      - /dev/sda3
-    logical_volumes:
-      lv_ext:
-        fs_type:   xfs
-        mountpath: "/var/lib/libvirt/images"
-  vg_masstorage:
-    physical_volumes:
-      - /dev/sdb
-    logical_volumes:
-      lv_masstorage:
-        fs_type:   xfs
-        mountpath: "/var/lib/libvirt/masstorage"
+      - /dev/disk/by-id/wwn-0x64cd98f0bd9dba0032622b280be101eb
