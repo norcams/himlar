@@ -935,6 +935,7 @@ profile::network::services::dns_records:
     "183.%{hiera('reverse_mgmt_c1')}":    "%{::location}-storage-69.%{hiera('domain_mgmt')}"
     "184.%{hiera('reverse_mgmt_c1')}":    "%{::location}-storage-70.%{hiera('domain_mgmt')}"
     "185.%{hiera('reverse_mgmt_c1')}":    "%{::location}-storage-71.%{hiera('domain_mgmt')}"
+    "186.%{hiera('reverse_mgmt_c1')}":    "%{::location}-compute-122.%{hiera('domain_mgmt')}"
     "1.%{hiera('reverse_mgmt_c2')}":      "%{::location}-mgmt-opx-01.%{hiera('domain_mgmt')}"
     "2.%{hiera('reverse_mgmt_c2')}":      "%{::location}-mgmt-opx-02.%{hiera('domain_mgmt')}"
     "3.%{hiera('reverse_mgmt_c2')}":      "%{::location}-mgmt-opx-03.%{hiera('domain_mgmt')}"
