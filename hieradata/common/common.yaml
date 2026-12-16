@@ -623,6 +623,7 @@ profile::network::services::dns_records:
     "%{::location}-storage-69.%{hiera('domain_mgmt')}":     "%{hiera('netcfg_mgmt_net_c1')}.183"
     "%{::location}-storage-70.%{hiera('domain_mgmt')}":     "%{hiera('netcfg_mgmt_net_c1')}.184"
     "%{::location}-storage-71.%{hiera('domain_mgmt')}":     "%{hiera('netcfg_mgmt_net_c1')}.185"
+    "%{::location}-compute-122.%{hiera('domain_mgmt')}":    "%{hiera('netcfg_mgmt_net_c1')}.186"
     "%{::location}-leaf-01.%{hiera('domain_mgmt')}":        "%{hiera('netcfg_mgmt_net_c3')}.1"
     "%{::location}-leaf-02.%{hiera('domain_mgmt')}":        "%{hiera('netcfg_mgmt_net_c3')}.2"
     "%{::location}-spine-01.%{hiera('domain_mgmt')}":       "%{hiera('netcfg_mgmt_net_c6')}.1"
