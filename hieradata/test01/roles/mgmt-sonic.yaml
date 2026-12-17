@@ -847,11 +847,15 @@ network::default_interfaces_hash:
       tagging_mode: untagged
     "Vlan%{hiera('netcfg_oob_vlan')}|Ethernet41":
       tagging_mode: untagged
-    "Vlan%{hiera('netcfg_oob_vlan')}|Ethernet42":
-      tagging_mode: untagged
-    "Vlan%{hiera('netcfg_oob_vlan')}|Ethernet43":
-      tagging_mode: untagged
     # trunk (both vlan tagged)
+    "Vlan%{hiera('netcfg_ib_vlan')}|Ethernet42":
+      tagging_mode: tagged
+    "Vlan%{hiera('netcfg_oob_vlan')}|Ethernet42":
+      tagging_mode: tagged
+    "Vlan%{hiera('netcfg_ib_vlan')}|Ethernet43":
+      tagging_mode: tagged
+    "Vlan%{hiera('netcfg_oob_vlan')}|Ethernet43":
+      tagging_mode: tagged
     "Vlan%{hiera('netcfg_ib_vlan')}|Ethernet44":
       tagging_mode: tagged
     "Vlan%{hiera('netcfg_oob_vlan')}|Ethernet44":
