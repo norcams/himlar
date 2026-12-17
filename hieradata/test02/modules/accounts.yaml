@@ -26,6 +26,8 @@ accounts::accounts:
     ensure: present
   'ivarth':
     ensure: present
+  'kristiang':
+    ensure: present
 
 # FIXME: in test02 we drop the norcams group
 accounts::users:
