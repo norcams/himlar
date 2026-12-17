@@ -1,32 +1,36 @@
 ---
 network::interfaces_hash:
-  em1:
+  em1: {} # this should be connected to mgmt port on test01-mgmt-sonic-01 and added to br0
+  em2: {}
+  em2.911: # mgmt ib
+    connection_type:  'vlan'
+    controller:       'br0'
+    vlan:
+      parent:         'em2'
+      id:             911
+      flags:          1
+  em2.913: # mgmt oob
     ipv4:
       method:         'manual'
-      address1:       "%{hiera('netcfg_mgmt_netpart')}.199/%{hiera('netcfg_mgmt_cidr4')}"
-      dns:            "%{hiera('netcfg_dns_mgmt_server1')};%{hiera('netcfg_dns_mgmt_server2')}"
-      dns-search:     "%{hiera('netcfg_dns_search_nm')}"
       never-default:  'true'
-  em2:
-    ipv4:
-      method:         'manual'
-      never-default:  'true'
-      address1:       "%{hiera('netcfg_oob_netpart')}.199/21"
+      address1:       "%{hiera('netcfg_oob_netpart')}.1/21"
+    connection_type:  'vlan'
+    vlan:
+      parent:         'em2'
+      id:             913
+      flags:          1
   bond0-p1p1: # public
     interface_name:   'p1p1'
     controller:       'bond0'
     port_type:        'bond'
     ipv4: {}
     ipv6: {}
-#    ethernet:
-#       mtu:  9000
   bond0-p1p2: # public
     interface_name:   'p1p2'
     controller:       'bond0'
     port_type:        'bond'
     ipv4: {}
     ipv6: {}
-    #ethernet:
     #  mtu:  9000
   bond0:
     connection_type:  'bond'
@@ -41,14 +45,22 @@ network::interfaces_hash:
     bond:
       mode: '802.3ad'              # the best and only supported mode with existing network config
       xmit_hash_policy: 'layer3+4' # please use this hash policy
-    #ethernet:
-    #  mtu:  9000
+  br0: # mgmt ib
+    connection_type:  'bridge'
+    ipv4:
+      address1:       "%{hiera('netcfg_mgmt_netpart')}.199/%{hiera('netcfg_mgmt_cidr4')}"
+      dns:            "%{hiera('netcfg_dns_mgmt_server1')};%{hiera('netcfg_dns_mgmt_server2')}"
+      dns-search:     "%{hiera('netcfg_dns_search_nm')}"
+      never-default:  'true'
+      method:         'manual'
+    bridge:
+      stp:            'false'
 
 named_interfaces::config:
   mgmt:
-    - em1
+    - br0
   oob:
-    - em2
+    - em2.913
   public:
     - bond0
 
