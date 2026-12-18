@@ -82,8 +82,6 @@ profile::highavailability::loadbalancing::haproxy::haproxy_mapfile:
       - "image.api.%{hiera('domain_public')}:9292":         'bk_image'
       - "object.api.%{hiera('domain_public')}:8080":        'bk_object'
       - "dns.api.%{hiera('domain_public')}:9001":           'bk_dns'
-      - "status.%{hiera('domain_frontend')}":               'bk_status'
-      - "status-%{::location}.%{hiera('domain_frontend')}": 'bk_status'
       - "request.%{hiera('domain_frontend')}":              'bk_request'
       - "console.%{hiera('domain_public')}:6080":           'bk_console'
       - "access.%{hiera('domain_frontend')}":               'bk_access'
@@ -242,10 +240,6 @@ profile::highavailability::loadbalancing::haproxy::haproxy_backends:
         - 'httplog'
       - errorfile:    '503 /etc/haproxy/error.api.http'
       - balance:      'roundrobin'
-  bk_status:
-    options:
-      - fullconn:     200
-      - option:       'httplog'
   bk_console:
     options:
       - fullconn:     200
@@ -285,8 +279,6 @@ image__backend__names:     ['%{::location}-image-01']
 image__backend__ips:       ["%{hiera('netcfg_trp_netpart')}.36"]
 object__backend__names:    []
 object__backend__ips:      []
-status__backend__names:    ['%{::location}-status-01']
-status__backend__ips:      ["%{hiera('netcfg_trp_netpart')}.50"]
 dns__backend__names:       ['%{::location}-dns-01']
 dns__backend__ips:         ["%{hiera('netcfg_trp_netpart')}.34"]
 console__backend__names:   ['%{::location}-console-01']
@@ -345,12 +337,6 @@ profile::highavailability::loadbalancing::haproxy::haproxy_balancermembers:
     ipaddresses:        "%{alias('object__backend__ips')}"
     ports:              '7480'
     options:            'check'
-  status:
-    listening_service:  'bk_status'
-    server_names:       "%{alias('status__backend__names')}"
-    ipaddresses:        "%{alias('status__backend__ips')}"
-    ports:              '8080'
-    options:            'check'
   dns:
     listening_service:  'bk_dns'
     server_names:       "%{alias('dns__backend__names')}"
@@ -406,7 +392,7 @@ profile::base::selinux::ports:
     seltype:  'http_port_t'
     protocol: 'tcp'
     port:     9292
-  status-http:
+  object-frontend-http:
     seltype:  'http_port_t'
     protocol: 'tcp'
     port:     8080
