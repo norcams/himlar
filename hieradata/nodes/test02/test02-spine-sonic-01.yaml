@@ -65,6 +65,22 @@ frrouting::frrouting::bgp_vrf_options:
       - 'neighbor Ethernet5 interface peer-group controllers'
       - 'neighbor Ethernet6 interface peer-group controllers'
       - 'neighbor Ethernet7 interface peer-group controllers'
+  'Vrf_main':
+    'bgp_as': '4220000001'
+    'address_family4_unicast':
+      - "network 158.37.67.192/26"
+      - 'neighbor osl-uplink soft-reconfiguration inbound'
+      - 'neighbor osl-uplink route-map export-osl-uplink out'
+    'address_family6_unicast':
+      - "network 2001:700:2:82a0::/59"
+      - 'neighbor osl-uplink activate'
+      - 'neighbor osl-uplink soft-reconfiguration inbound'
+      - 'neighbor osl-uplink route-map export-osl-uplink6 out'
+    'common_cfg':
+      - 'neighbor osl-uplink peer-group'
+      - 'neighbor osl-uplink remote-as external'
+      - 'neighbor osl-uplink bfd'
+      - 'neighbor Ethernet72 interface peer-group evpn-peers'
 
 #  'Vrf_main':
 #    'bgp_as': '4220000001'
