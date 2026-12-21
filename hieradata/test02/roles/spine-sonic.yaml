@@ -599,3 +599,8 @@ frrouting::frrouting::bgp_ipv6_prefix_list:
 
 frrouting::frrouting::bgp_generic_options:
     - 'ip protocol bgp route-map fix_lo_source'
+
+frrouting::frrouting::zebra_ip6_routes:
+  - '2001:700:2:82a0::/59 Null0'
+frrouting::frrouting::zebra_ip_routes:
+  - '158.37.67.192/26'
