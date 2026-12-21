@@ -70,12 +70,14 @@ frrouting::frrouting::bgp_vrf_options:
     'address_family4_unicast':
       - "network 158.37.67.192/26"
       - 'neighbor osl-uplink soft-reconfiguration inbound'
-      - 'neighbor osl-uplink route-map export-osl-uplink out'
+      - 'neighbor osl-uplink prefix-list export-osl-uplink-in in'
+      - 'neighbor osl-uplink prefix-list export-osl-uplink-out out'
     'address_family6_unicast':
       - "network 2001:700:2:82a0::/59"
       - 'neighbor osl-uplink activate'
       - 'neighbor osl-uplink soft-reconfiguration inbound'
-      - 'neighbor osl-uplink route-map export-osl-uplink6 out'
+      - 'neighbor osl-uplink prefix-list export-osl-uplink6-in in'
+      - 'neighbor osl-uplink prefix-list export-osl-uplink6-out out'
     'common_cfg':
       - 'neighbor osl-uplink peer-group'
       - 'neighbor osl-uplink remote-as external'
