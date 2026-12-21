@@ -218,13 +218,13 @@ profile::network::leaf::cumulus_portconfigs:
     line:  "30=40G" # torack-02
 
 profile::base::network::cumulus_interfaces:
+  'swp27':
+    'mtu':   '9216'
   'swp29':
     'speed': '40000'
     'mtu':   '9216'
   'swp30':
     'speed': '40000'
-    'mtu':   '9216'
-  'swp56':
     'mtu':   '9216'
 
 profile::base::network::cumulus_bonds:
