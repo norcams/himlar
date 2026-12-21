@@ -79,6 +79,8 @@ frrouting::frrouting::bgp_vrf_options:
       - 'neighbor osl-uplink prefix-list export-osl-uplink6-in in'
       - 'neighbor osl-uplink prefix-list export-osl-uplink6-out out'
     'common_cfg':
+      - "bgp router-id %{hiera('netcfg_trp_l3_c2')}.2"
+      - 'bgp bestpath as-path multipath-relax'
       - 'neighbor osl-uplink peer-group'
       - 'neighbor osl-uplink remote-as external'
       - 'neighbor osl-uplink bfd'
