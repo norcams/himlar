@@ -75,8 +75,8 @@ frrouting::frrouting::bgp_vrf_options:
     'address_family6_unicast':
       - 'neighbor downlink-nrec-test02 activate'
       - 'neighbor downlink-nrec-test02 soft-reconfiguration inbound'
-      - 'neighbor downlink-nrec-test02 prefix-list nrec-test02-routes-in6 in'
-      - 'neighbor downlink-nrec-test02 prefix-list nrec-test02-routes-out6 out'
+      - 'neighbor downlink-nrec-test02 prefix-list nrec-test02-routes6-in in'
+      - 'neighbor downlink-nrec-test02 prefix-list nrec-test02-routes6-out out'
       - 'neighbor 2001:700:0:8129:: activate'
       - 'neighbor 2001:700:0:8129:: soft-reconfiguration inbound'
       - 'neighbor 2001:700:0:8129:: prefix-list uninett-routes6-in in'
