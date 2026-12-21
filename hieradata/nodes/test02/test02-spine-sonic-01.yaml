@@ -82,7 +82,7 @@ frrouting::frrouting::bgp_vrf_options:
       - 'neighbor osl-uplink peer-group'
       - 'neighbor osl-uplink remote-as external'
       - 'neighbor osl-uplink bfd'
-      - 'neighbor Ethernet72 interface peer-group evpn-peers'
+      - 'neighbor Ethernet72 interface peer-group osl-uplink'
 
 #  'Vrf_main':
 #    'bgp_as': '4220000001'
