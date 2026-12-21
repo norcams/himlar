@@ -224,6 +224,8 @@ profile::base::network::cumulus_interfaces:
   'swp30':
     'speed': '40000'
     'mtu':   '9216'
+  'swp56':
+    'mtu':   '9216'
 
 profile::base::network::cumulus_bonds:
   'peerlink':
@@ -1270,6 +1272,10 @@ frrouting::frrouting::bgp_accesslist6:
 frrouting::frrouting::bgp_ip_prefix_list:
   - 'routes-from-leaf1 seq 5 deny any'
   - 'routes-to-leaf1 seq 5 permit 0.0.0.0/0'
+  - 'nrec-test02-routes-in seq 10 permit 158.37.67.192/26'
+  - 'nrec-test02-routes-in seq 250 deny any'
+  - 'nrec-test02-routes-out seq 10 permit 0.0.0.0/0'
+  - 'nrec-test02-routes-out seq 250 deny any'
   - 'uninett-routes-in seq 5 permit any'
   - 'uninett-routes-in seq 10 deny any'
   - 'uninett-routes-out seq 4 permit 78.91.122.0/23'
@@ -1283,6 +1289,10 @@ frrouting::frrouting::bgp_ip_prefix_list:
 
 frrouting::frrouting::bgp_ipv6_prefix_list:
   - 'routes-from-leaf1 seq 5 deny any'
+  - 'nrec-test02-routes6-in seq 10 permit 2001:700:2:82a0::/59'
+  - 'nrec-test02-routes6-in seq 250 deny any'
+  - 'nrec-test02-routes6-out seq 10 permit ::/0'
+  - 'nrec-test02-routes6-out seq 250 deny any'
   - 'uninett-routes6-in seq 5 permit any'
   - 'uninett-routes6-in seq 10 deny any'
   - 'uninett-routes6-out seq 4 permit 2001:700:2:8c00::/59'
