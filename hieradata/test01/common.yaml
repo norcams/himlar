@@ -189,6 +189,7 @@ profile::network::services::dns_records:
     "compute.api.%{hiera('domain_public')}":                        "api.%{hiera('domain_public')}"
     "placement.api.%{hiera('domain_public')}":                      "api.%{hiera('domain_public')}"
     "dns.api.%{hiera('domain_public')}":                            "api.%{hiera('domain_public')}"
+    "metric.api.%{hiera('domain_public')}":                         "api.%{hiera('domain_public')}"
     "status.%{hiera('domain_frontend')}":                           "api.%{hiera('domain_public')}"
     "report.%{hiera('domain_frontend')}":                           "api.%{hiera('domain_public')}"
     "access.%{hiera('domain_frontend')}":                           "api.%{hiera('domain_public')}" #124
