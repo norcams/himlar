@@ -132,6 +132,7 @@ profile::highavailability::loadbalancing::haproxy::access_list:
   public-metric:
     ips:
     - '129.177.31.123/32'  # test01-proxy-01
+    - '2001:700:200:917::3f12/128' # test01-proxy-01
 
 # this will only work for status/access (port 80/443)
 profile::highavailability::loadbalancing::haproxy::allow_from_network:
