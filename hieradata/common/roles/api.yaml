@@ -68,11 +68,11 @@ profile::highavailability::loadbalancing::haproxy::access_list:
     ips:  "%{alias('allow_from_testing_network')}"
   public-metric:
     ips:
+    - "%{hiera('public__ip__proxy')}/32" # default proxy in location
     - '158.39.77.253/32'   # bgo-proxy-01
     - '158.39.74.247/32'   # bgo-proxy-02
     - '158.37.63.253/32'   # osl-proxy-01
     - '158.39.75.247/32'   # osl-proxy-02
-    - '129.177.31.123/32'  # test01-proxy-01
 
 # Domain mapping to backend
 profile::highavailability::loadbalancing::haproxy::haproxy_mapfile:

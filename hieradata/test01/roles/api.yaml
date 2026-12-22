@@ -131,10 +131,6 @@ profile::highavailability::loadbalancing::haproxy::access_list:
       - '10.0.250.0/24'            # private range for "IPv6" network
   public-metric:
     ips:
-    - '158.39.77.253/32'   # bgo-proxy-01
-    - '158.39.74.247/32'   # bgo-proxy-02
-    - '158.37.63.253/32'   # osl-proxy-01
-    - '158.39.75.247/32'   # osl-proxy-02
     - '129.177.31.123/32'  # test01-proxy-01
 
 # this will only work for status/access (port 80/443)
