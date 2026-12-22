@@ -1,6 +1,6 @@
 ---
 network::interfaces_hash:
-  em1: # this should be connected to mgmt port on test01-mgmt-sonic-01
+  em1: {} # this should be connected to mgmt port on test01-mgmt-sonic-01
   em2: {}
   "em2.%{hiera('netcfg_ib_vlan')}": # mgmt ib
     connection_type:  'vlan'
@@ -44,16 +44,16 @@ network::interfaces_hash:
     bond:
       mode: '802.3ad'              # the best and only supported mode with existing network config
       xmit_hash_policy: 'layer3+4' # please use this hash policy
-    br0: # mgmt ib
-      connection_type:  'bridge'
-      ipv4:
-        address1:       "%{hiera('netcfg_mgmt_netpart')}.199/%{hiera('netcfg_mgmt_cidr4')}"
-        dns:            "%{hiera('netcfg_dns_mgmt_server1')};%{hiera('netcfg_dns_mgmt_server2')}"
-        dns-search:     "%{hiera('netcfg_dns_search_nm')}"
-        never-default:  'true'
-        method:         'manual'
-      bridge:
-        stp:            'false'
+  br0: # mgmt ib
+    connection_type:  'bridge'
+    ipv4:
+      address1:       "%{hiera('netcfg_mgmt_netpart')}.199/%{hiera('netcfg_mgmt_cidr4')}"
+      dns:            "%{hiera('netcfg_dns_mgmt_server1')};%{hiera('netcfg_dns_mgmt_server2')}"
+      dns-search:     "%{hiera('netcfg_dns_search_nm')}"
+      never-default:  'true'
+      method:         'manual'
+    bridge:
+      stp:            'false'
 
 named_interfaces::config:
   mgmt:
