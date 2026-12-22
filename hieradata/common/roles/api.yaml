@@ -66,6 +66,13 @@ haproxy::defaults_options:
 profile::highavailability::loadbalancing::haproxy::access_list:
   testing_network:
     ips:  "%{alias('allow_from_testing_network')}"
+  public-metric:
+    ips:
+    - "%{hiera('public__ip__proxy')}/32" # default proxy in location
+    - '158.39.77.253/32'   # bgo-proxy-01
+    - '158.39.74.247/32'   # bgo-proxy-02
+    - '158.37.63.253/32'   # osl-proxy-01
+    - '158.39.75.247/32'   # osl-proxy-02
 
 # Domain mapping to backend
 profile::highavailability::loadbalancing::haproxy::haproxy_mapfile:
@@ -227,6 +234,7 @@ profile::highavailability::loadbalancing::haproxy::haproxy_backends:
       - fullconn:     500
       - option:       'httplog'
       - errorfile:    '503 /etc/haproxy/error.api.http'
+      - http-request: 'deny if !{ src -f /etc/haproxy/public-metric.list }'
   bk_dns:
     options:
       - fullconn:     100
