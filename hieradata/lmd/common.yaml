@@ -1,0 +1,209 @@
+---
+location_environment:     'prod'
+location_description:     'Production environment in Lefdal'
+
+# while the environment is being bootstrapped
+profile::monitoring::sensu::agent::enable_go_agent: false
+profile::network::services::manage_dns_records: false
+
+# Disable management of Dell repos and software
+profile::base::dell::manage_repos:      true
+profile::base::dell::manage_openmanage: false
+
+domain_frontend:          "%{hiera('profile::dns::ns::frontend_zone')}"
+domain_public:            "lmd.%{hiera('profile::dns::ns::frontend_zone')}"
+domain_trp:               'lmd.uhdc.no'
+domain_mgmt:              'mgmt.lmd.uhdc.no'
+domain_oob:               'oob.lmd.uhdc.no'
+
+reverse_mgmt:             '64.16.172.in-addr.arpa'
+reverse_mgmt_c0:          '64.16.172.in-addr.arpa'
+reverse_mgmt_c1:          '65.16.172.in-addr.arpa'
+reverse_mgmt_c2:          '66.16.172.in-addr.arpa'
+reverse_mgmt_c3:          '67.16.172.in-addr.arpa'
+reverse_mgmt_c4:          '68.16.172.in-addr.arpa'
+reverse_mgmt_c5:          '69.16.172.in-addr.arpa'
+reverse_mgmt_c6:          '70.16.172.in-addr.arpa'
+reverse_mgmt_c7:          '71.16.172.in-addr.arpa'
+
+reverse_trp_c0:           '64.18.172.in-addr.arpa'
+reverse_trp_c1:           '65.18.172.in-addr.arpa'
+reverse_trp_c2:           '66.18.172.in-addr.arpa'
+reverse_trp_c3:           '67.18.172.in-addr.arpa'
+reverse_trp_c4:           '68.18.172.in-addr.arpa'
+reverse_trp_c5:           '69.18.172.in-addr.arpa'
+reverse_trp_c6:           '70.18.172.in-addr.arpa'
+reverse_trp_c7:           '71.18.172.in-addr.arpa'
+
+reverse_public_c0:        '144.38.158.in-addr.arpa'
+bgp_as:                   '64529'
+
+netcfg_mgmt_gateway:      '172.16.64.12'
+netcfg_mgmt_netpart:      '172.16.64'
+netcfg_mgmt_netmask:      '255.255.248.0'
+netcfg_mgmt_cidr4:        '21'
+netcfg_mgmt_net_c0:       '172.16.64'
+netcfg_mgmt_net_c1:       '172.16.65'
+netcfg_mgmt_net_c2:       '172.16.66'
+netcfg_mgmt_net_c3:       '172.16.67'
+netcfg_mgmt_net_c4:       '172.16.68'
+netcfg_mgmt_net_c5:       '172.16.69'
+netcfg_mgmt_net_c6:       '172.16.70'
+netcfg_mgmt_net_c7:       '172.16.71'
+netcfg_trp_gateway:       '172.18.71.2'
+netcfg_trp_gateway6:      'fd64::702'
+netcfg_trp_netpart:       '172.18.64'
+netcfg_trp_netpart6:      'fd64'
+netcfg_trp_net6_c0:       'fd64::0'
+netcfg_trp_net6_c1:       'fd64::1'
+netcfg_trp_net6_c2:       'fd64::2'
+netcfg_trp_net6_c3:       'fd64::3'
+netcfg_trp_net6_c4:       'fd64::4'
+netcfg_trp_net6_c5:       'fd64::5'
+netcfg_trp_net6_c6:       'fd64::6'
+netcfg_trp_net6_c7:       'fd64::7'
+
+netcfg_trp_net_c0:        '172.18.64'
+netcfg_trp_net_c1:        '172.18.65'
+netcfg_trp_net_c2:        '172.18.66'
+netcfg_trp_net_c3:        '172.18.67'
+netcfg_trp_net_c4:        '172.18.68'
+netcfg_trp_net_c5:        '172.18.69'
+netcfg_trp_net_c6:        '172.18.70'
+netcfg_trp_net_c7:        '172.18.71'
+netcfg_trp_netmask:       '255.255.248.0'
+netcfg_trp_netmask6:      '64'
+netcfg_trp_cidr4:         '21'
+netcfg_oob_gateway:       '172.17.64.10'
+netcfg_oob_netpart:       '172.17.64'
+netcfg_oob_netmask:       '255.255.248.0'
+netcfg_ceph_netpart:      '172.20.64'
+netcfg_ceph_netmask:      '255.255.248.0'
+netcfg_live_netpart:      '172.22.64'
+netcfg_live_netmask:      '255.255.248.0'
+netcfg_dns_mgmt_server1:  '172.16.64.10'
+netcfg_dns_mgmt_server2:  '172.16.64.44'
+netcfg_dns_mgmt_server3:  '172.16.64.45'
+netcfg_dns_search:        "%{hiera('domain_mgmt')} %{hiera('domain_trp')}"
+netcfg_dns_search_nm:     "%{hiera('domain_mgmt')};%{hiera('domain_trp')}"
+netcfg_priv_gateway:      '172.18.64.26'
+netcfg_priv_network:      '10.1.0.0/20'
+#netcfg_educloud1_network: '10.3.0.0/20' FIXME
+#netcfg_uio_priv1_network: '10.7.0.0/20' FIXME
+#netcfg_pub_natgw:         '158.39.77.248' FIXME
+#netcfg_pub_natgw2:        '158.39.74.248' FIXME
+
+#netcfg_anycast_dns:       '158.39.77.252' FIXME
+#netcfg_anycast_dns6:      '2001:700:2:83ff::252' FIXME
+
+#netcfg_ib_vlan:           '908'
+#netcfg_oob_vlan:          '909'
+
+#netcfg_elastic_cidr:      '10.5.0.0/19'
+#netcfg_priv_anycast_net:   '10.254.253.224'
+#netcfg_priv_anycast_cidr4: '27'
+
+netcfg_trp_rr:
+  rr1:
+    peer_ipv4: '172.18.70.1'
+    peer_ipv6: 'fd64::6:1'
+  rr2:
+    peer_ipv4: '172.18.70.2'
+    peer_ipv6: 'fd64::6:2'
+
+#public__ip__proxy:             '158.39.77.253' FIXME
+#public__ip__ns:                '158.39.77.251' FIXME
+#public__ipv6__ns:              '2001:700:2:83ff::251' FIXME
+#public__ip__resolver:          '158.39.77.252' FIXME
+#public__ipv6__resolver:        '2001:700:2:83ff::252' FIXME
+#public__ip__dashboard:         '158.39.77.254' FIXME
+#public__ipv6__dashboard:       '2001:700:2:83ff::254' FIXME
+
+#
+# DNS (merge of common and this)
+#
+
+profile::dns::ns::internal_zone: "lmd.uhdc.no"
+profile::dns::ns::public_zone:   "lmd.%{hiera('profile::dns::ns::frontend_zone')}"
+profile::dns::ns::public_zone2:  "lmd.%{hiera('profile::dns::ns::frontend_zone2')}"
+
+profile::network::services::dns_records:
+  CNAME: {}
+  A:
+    # Public records (<foo>.<location>.nrec.no)
+    #"console.%{hiera('domain_public')}":          '158.39.77.250'
+    #"compute.api.%{hiera('domain_public')}":      '158.39.77.250'
+    #"identity.api.%{hiera('domain_public')}":     '158.39.77.250'
+    #"network.api.%{hiera('domain_public')}":      '158.39.77.250'
+    #"image.api.%{hiera('domain_public')}":        '158.39.77.250'
+    #"volume.api.%{hiera('domain_public')}":       '158.39.77.250'
+    #"placement.api.%{hiera('domain_public')}":    '158.39.77.250'
+    #"metric.api.%{hiera('domain_public')}":       '158.39.77.250'
+    #"dns.api.%{hiera('domain_public')}":          '158.39.77.250'
+
+    #"resolver.%{hiera('domain_public')}":         '158.39.77.252'
+
+    # switches with subrole needs A records to bootstrap
+    #"%{::location}-mgmt-sonic-00.%{hiera('domain_mgmt')}":  "%{hiera('netcfg_mgmt_net_c2')}.100"
+
+    # Management network (entries that differ from common/common.yaml)
+    "%{::location}-login-01.%{hiera('domain_mgmt')}": "%{hiera('netcfg_mgmt_netpart')}.10"
+    # oob nodes
+    #"repo.%{hiera('domain_oob')}":                          "%{hiera('netcfg_oob_netpart')}.9"
+  AAAA: {}
+    # Public records (<foo>.<location>.nrec.no)
+    # "resolver.%{hiera('domain_public')}":              '2001:700:2:83ff::252'
+    # "%{::location}-dns-01.%{hiera('domain_public')}":  '2001:700:2:83ff::256'
+  PTR:
+    # Management network (entries that differ from common/common.yaml)
+    "10.%{hiera('reverse_mgmt')}":     "%{::location}-login-01.%{hiera('domain_mgmt')}"
+    # public IPv4
+    #'250.77.39.158.in-addr.arpa':   "api.%{hiera('domain_frontend')}"
+    #'251.77.39.158.in-addr.arpa':   "ns2.%{hiera('domain_frontend')}"
+    #'252.77.39.158.in-addr.arpa':   "resolver.%{hiera('domain_public')}"
+    #'254.77.39.158.in-addr.arpa':   "dashboard.%{hiera('domain_frontend')}"
+    # Customer's PTR records (IPv4)
+    # Customer's PTR records (IPv6)
+
+    # public IPv6
+    #'1.5.2.0.0.0.0.0.0.0.0.0.0.0.0.0.f.f.3.8.2.0.0.0.0.0.7.0.1.0.0.2.ip6.arpa':  "ns2.%{hiera('domain_frontend')}"
+    #'2.5.2.0.0.0.0.0.0.0.0.0.0.0.0.0.f.f.3.8.2.0.0.0.0.0.7.0.1.0.0.2.ip6.arpa':  "resolver.%{hiera('domain_public')}"
+    #'4.5.2.0.0.0.0.0.0.0.0.0.0.0.0.0.f.f.3.8.2.0.0.0.0.0.7.0.1.0.0.2.ip6.arpa':  "dashboard.%{hiera('domain_frontend')}"
+    #'6.5.2.0.0.0.0.0.0.0.0.0.0.0.0.0.f.f.3.8.2.0.0.0.0.0.7.0.1.0.0.2.ip6.arpa':  "%{::location}-dns-01.%{hiera('domain_public')}"
+
+ntp::servers:
+  - ntp.uio.no
+chrony::servers:
+  - ntp.uio.no
+
+ceph::profile::params::mon_initial_members:         'lmd-cephmon-01, lmd-cephmon-02, lmd-cephmon-03'
+ceph::profile::params::mon_host:                    '172.18.64.91, 172.18.64.92, 172.18.64.93'
+ceph::profile::params::cluster_network:             '172.20.64.0/21'
+ceph::profile::params::public_network:              '172.18.64.0/21'
+
+profile::openstack::compute::hypervisor::manage_libvirt_rbd: true
+
+# If backend != file, you must explicitly define stores in %location/modules/glance.yaml
+#profile::openstack::image::api::backend: 'rbd' FIXME
+
+profile::network::services::dns_options:
+  CNAME:
+    default:
+      ttl: 3600
+      keyfile: "/etc/rndc-admin.key"
+      server: "%{hiera('netcfg_mgmt_netpart')}.16"
+  A:
+    default:
+      ttl: 3600
+      keyfile: "/etc/rndc-admin.key"
+      server: "%{hiera('netcfg_mgmt_netpart')}.16"
+  AAAA:
+    default:
+      ttl: 3600
+      keyfile: "/etc/rndc-admin.key"
+      server: "%{hiera('netcfg_mgmt_netpart')}.16"
+  PTR:
+    default:
+      ttl: 3600
+      keyfile: "/etc/rndc-admin.key"
+      server: "%{hiera('netcfg_mgmt_netpart')}.16"

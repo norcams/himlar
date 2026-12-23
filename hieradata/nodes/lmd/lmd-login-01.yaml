@@ -1,0 +1,61 @@
+---
+network::interfaces_hash:
+  enp131s0f1: # ib mgmt
+    ipv4:
+      method:         'manual'
+      address1:       "%{hiera('netcfg_mgmt_netpart')}.10/%{hiera('netcfg_mgmt_cidr4')}" 
+      never-default:  'true'
+      dns:            "1.1.1.1;%{hiera('netcfg_dns_mgmt_server1')};%{hiera('netcfg_dns_mgmt_server2')}"
+      dns-search:     "%{hiera('domain_mgmt')}"
+  enp131s0f0: # oob mgmt (bmc)
+    ipv4:
+      method:         'manual'
+      #address1:       "%{hiera('netcfg_oob_netpart')}.1/%{hiera('netcfg_oob_cidr4')}" FIXME after we have changed the ilo ips
+      address1:       '10.77.1.10/24'
+  bond0-enp4s0f0np0: # public port 1
+    interface_name:   'enp4s0f0np0'
+    controller:       'bond0'
+    port_type:        'bond'
+    ipv4: {}
+    ipv6: {}
+  bond0-enp4s0f1np1: # public port 2
+    interface_name:   'enp4s0f1np1'
+    controller:       'bond0'
+    port_type:        'bond'
+    ipv4: {}
+    ipv6: {}
+  bond0: # public
+    connection_type:  'bond'
+    ipv4:
+      method:         'manual'
+      address1:       '158.39.109.78/32'
+      gateway:        '158.39.109.65'
+    ipv6:
+      method:         'manual'
+      address1:       '2001:700:570f:26::78/64'
+      route1:         '::/0,2001:700:570f:26::1'
+    bond:
+      mode: '802.3ad'              # the best and only supported mode with existing network config
+      #xmit_hash_policy: 'layer3+4' # please use this hash policy
+
+named_interfaces::config:
+  mgmt:
+    - enp131s0f1
+  oob:
+    - enp131s0f0
+  public:
+    - bond0
+
+profile::bootstrap::himlar::manage_bootstrap_scripts: true
+
+profile::base::common::manage_lvm: true
+profile::base::lvm::logical_volume:
+  'lv_repo':
+    volume_group: 'almalinux'
+    fs_type:      "xfs"
+    mountpath:    "/opt/repo"
+    size:         100G
+  'lv_home':
+    volume_group: 'almalinux'
+    fs_type:      "xfs"
+    mountpath:    "/home"
