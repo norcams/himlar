@@ -1,6 +1,9 @@
 ---
 network::interfaces_hash:
-  em1: {} # this should be connected to mgmt port on test01-mgmt-sonic-01 and added to br0
+  em1: # this should be connected to mgmt port on test01-mgmt-sonic-01
+    controller:       'br0'
+    ipv4: {}
+    ipv6: {}
   em2: {}
   em2.911: # mgmt ib
     connection_type:  'vlan'
