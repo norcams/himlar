@@ -152,6 +152,7 @@ profile::highavailability::loadbalancing::haproxy::haproxy_frontends:
         - 'add-header X-Forwarded-Proto https if { ssl_fc }'
         - 'set-header X-Forwarded-Port %[dst_port]'
         - 'deny if restricted_methods'
+        - 'deny if { dst_port 8041 } !{ src -f /etc/haproxy/public-metric.list }'
         # Returns 403 for all keystone admin endpoints on port 5000
         # using http methods not whitelisted (e.g. POST, PATCH, DELETE)
         - 'deny if { dst_port 5000 } !valid_method keystone_admin_endpoint'
@@ -234,7 +235,6 @@ profile::highavailability::loadbalancing::haproxy::haproxy_backends:
       - fullconn:     500
       - option:       'httplog'
       - errorfile:    '503 /etc/haproxy/error.api.http'
-      - http-request: 'deny if !{ src -f /etc/haproxy/public-metric.list }'
   bk_dns:
     options:
       - fullconn:     100
